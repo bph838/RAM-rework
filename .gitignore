@@ -1,0 +1,9 @@
+data/
+models/
+*.onnx
+*.pth
+*.npy
+.venv*/
+__pycache__/
+*.pyc
+vendor/

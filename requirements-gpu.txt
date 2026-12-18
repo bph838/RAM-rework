@@ -1,0 +1,4 @@
+onnxruntime-directml
+numpy
+Pillow
+pillow-heif

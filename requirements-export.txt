@@ -1,0 +1,8 @@
+# torch, timm and the RAM++ repo's own requirements are added at step 3 (not needed for step 1)
+onnxruntime
+onnx
+onnxscript
+onnxconverter-common
+numpy
+Pillow
+pillow-heif
