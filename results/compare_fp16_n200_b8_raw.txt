@@ -1,0 +1,3 @@
+batch 8 vs PyTorch: logit |diff| max 0.1082 mean 0.00042 | ref tags kept mean 0.9997 min 0.944 | new tags/photo 0.01
+batch 8 vs today (DML reference): logit |diff| max 2.2044 mean 0.05963 | ref tags kept mean 0.9657 min 0.667 | new tags/photo 1.15
+same photo at positions 0..3 of a batch of 4: max spread 0.0009765625

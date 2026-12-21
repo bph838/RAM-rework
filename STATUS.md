@@ -33,6 +33,17 @@ Batches 1, 4, 8: max logit diff vs PyTorch 0.0002, 100% of tags identical, batch
 mixed batch of 6 extreme photos: 2.3e-6. Vs today's int8 file: 96.57% of tags kept, 1.14 new/photo (the int8 gap, as in step 3). Tables in
 `results/accuracy_c17b.md`. The model card on Hugging Face was updated to match.
 
+## Step 5-6 results (2026-12-21)
+
+- **Speed on the RTX 2070 SUPER (DirectML), ms/photo, 3 runs each** (`results/speed_fp32_dyn.md`): today's int8 117.6 at batch 1; fp32 107.8 / 105.6 / 90.5
+  at batch 1 / 4 / 8 (batch 8 is 16.1% cheaper than batch 1, batch 2 is 30% slower); **fp16 61.6 / 68.2 / 53.8** (batch 8 only 12.7% cheaper than batch 1, batch 4 is 11% slower,
+  batch 2 is 58% slower). fp16 is the big win (-48% vs today at batch 1); batching adds little on top. fp16 peak card memory 3.8 GB at batch 8 (fp32 6.8 GB).
+- Folding the shape plumbing (885 CPU nodes -> 14) gave identical answers and no speed gain: not shipped. Today's int8 file is one DML node; the fp32 export has 1,358.
+- **fp16 accuracy** (`results/accuracy_fp16.md`): 99.97% of fp32 PyTorch's tags on 200 photos; batch independence 7.8e-3 (looser than fp32, expected).
+  Against today's int8 file: 96.57% kept, 1.15 new/photo, the same as fp32 (today's int8 file is the source of that gap).
+- **CPU fallback**: fp16 is 37% SLOWER than today's int8 (1,538 vs 1,124 ms/photo, 4 threads); fp32 matches int8 (1,138). A no-GPU PC should not get the fp16 file.
+- Hugging Face (private): `BPHoops/ram-plus-batch` (fp32) and `BPHoops/ram-plus-batch-fp16`, both with model cards and hash-verified files.
+
 ## To do next
 
 1. (done) 200-photo result in `results/accuracy_c17b.md`.
