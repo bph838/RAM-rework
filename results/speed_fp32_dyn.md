@@ -20,3 +20,13 @@ Raw: `bench_fp32_dyn.csv`, `bench_fp32_dyn_run2.csv`, `bench_fp32_dyn_run3.csv`.
 - Brief section 5 rule (stop if batch 8 is not at least 15% cheaper per photo than batch 1): **met, narrowly (16.1%)**.
 - Not checked: nodes falling back to the CPU on DirectML (ORT warns that some nodes were not assigned to the preferred provider);
   fp16 and int8 variants; memory limits on 6 GB and 4 GB cards (peak at batch 8 was 6.8 GB for the whole card, about 5.1 GB excluding other programs).
+
+## Experiment: folding the shape plumbing (negative result, 2026-12-21)
+
+`src/fold_shapes.py` replaced 180 `Gather(Shape(x), i)` nodes (dimensions other than the dynamic batch) with constants: the file
+`ram_fp32_dyn_folded.onnx` (1,850,318,731 bytes, SHA-256 `8480c75cf362cf3bdd629559f7a091310c012e00b69412fa8db51bbec5b926f1`, local only, not uploaded).
+- Same answers as the unfolded file: max logit diff exactly 0.0 at batches 1, 3 and 8 (CPU build).
+- CPU-assigned nodes on DirectML: 885 -> 14 (`inspect_nodes_fp32_dyn_folded.json`).
+- DirectML speed unchanged, 3 runs (`bench_fp32_dyn_folded_run*.csv`): batch 1 107.3 ms/photo, batch 4 106.0, batch 8 91.0 (15.2% cheaper than batch 1; runs: 17%, 14%, 15%).
+  Peak card memory about 0.6 GB higher at batch 8 (7.4-7.6 GB vs 6.8 GB for the whole card).
+- Conclusion: the per-call cost is GPU compute, not shape plumbing or CPU hops. Not shipped.

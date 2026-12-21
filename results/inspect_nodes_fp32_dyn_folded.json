@@ -1,0 +1,22 @@
+{
+ "1": {
+  "DmlExecutionProvider": {
+   "nodes_per_call": 1286,
+   "ms_per_call": 78.67
+  },
+  "CPUExecutionProvider": {
+   "nodes_per_call": 14,
+   "ms_per_call": 0.24
+  }
+ },
+ "8": {
+  "DmlExecutionProvider": {
+   "nodes_per_call": 1286,
+   "ms_per_call": 86.56
+  },
+  "CPUExecutionProvider": {
+   "nodes_per_call": 14,
+   "ms_per_call": 0.21
+  }
+ }
+}

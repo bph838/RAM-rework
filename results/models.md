@@ -8,3 +8,4 @@
 | ~~ram_fp32_dyn.onnx (c17, first export)~~ | 1,850,284,482 | 8a3d897ac2261d59cd90bcfbf4521f78cdddbef2fc85edf9df94a740c7542304 | BROKEN: batch 2 baked in (right only at batch 2). Do not use. |
 
 Correct only at batch 2 means: max logit diff vs PyTorch 12.6 at batches 1, 4, 8.
+| ram_fp32_dyn_folded.onnx (local experiment) | 1,850,318,731 | 8480c75cf362cf3bdd629559f7a091310c012e00b69412fa8db51bbec5b926f1 | c17b with 180 Gather(Shape) nodes folded to constants (`src/fold_shapes.py`). Identical answers, no speed gain, +0.6 GB card memory. Local only, not uploaded, not shipped. |
