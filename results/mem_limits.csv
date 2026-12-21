@@ -1,0 +1,10 @@
+model,batch,after_load_mb,peak_mb,after_run_mb,calls,error
+ram_fp16_dyn.onnx,1,900.0,1141.0,1141.0,58,
+ram_fp16_dyn.onnx,2,900.0,1342.0,1342.0,36,
+ram_fp16_dyn.onnx,4,900.0,1746.0,1746.0,19,
+ram_fp16_dyn.onnx,8,900.0,2551.0,2551.0,11,
+ram_fp16_dyn.onnx,16,900.0,4163.0,4163.0,6,
+ram_fp32_dyn.onnx,1,1782.0,2220.0,2220.0,33,
+ram_fp32_dyn.onnx,2,1782.0,2620.0,2620.0,19,
+ram_fp32_dyn.onnx,4,1782.0,3422.0,3422.0,11,
+ram_fp32_dyn.onnx,8,1782.0,5023.0,5023.0,6,
