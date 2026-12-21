@@ -1,0 +1,11 @@
+batch 1 vs PyTorch: logit |diff| max 0.0002 mean 0.00000 | ref tags kept mean 1.0000 min 1.000 | new tags/photo 0.00
+batch 1 vs today (DML reference): logit |diff| max 2.2005 mean 0.05969 | ref tags kept mean 0.9657 min 0.667 | new tags/photo 1.14
+batch 4 vs PyTorch: logit |diff| max 0.0002 mean 0.00000 | ref tags kept mean 1.0000 min 1.000 | new tags/photo 0.00
+batch 4 vs today (DML reference): logit |diff| max 2.2005 mean 0.05969 | ref tags kept mean 0.9657 min 0.667 | new tags/photo 1.14
+batch 8 vs PyTorch: logit |diff| max 0.0002 mean 0.00000 | ref tags kept mean 1.0000 min 1.000 | new tags/photo 0.00
+batch 8 vs today (DML reference): logit |diff| max 2.2005 mean 0.05969 | ref tags kept mean 0.9657 min 0.667 | new tags/photo 1.14
+batch independence: batch 4 vs batch 1 max |diff| 1.24e-05
+batch independence: batch 8 vs batch 1 max |diff| 1.24e-05
+same photo at positions 0..3 of a batch of 4: max spread 0.0
+mixed batch of 6 extreme photos (indices [73, 74, 39, 151, 87, 26]): max |diff| vs each alone 2.26e-06
+mixed batch vs PyTorch: logit |diff| max 0.0000 mean 0.00000 | ref tags kept mean 1.0000 min 1.000 | new tags/photo 0.00
