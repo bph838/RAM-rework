@@ -9,3 +9,4 @@
 
 Correct only at batch 2 means: max logit diff vs PyTorch 12.6 at batches 1, 4, 8.
 | ram_fp32_dyn_folded.onnx (local experiment) | 1,850,318,731 | 8480c75cf362cf3bdd629559f7a091310c012e00b69412fa8db51bbec5b926f1 | c17b with 180 Gather(Shape) nodes folded to constants (`src/fold_shapes.py`). Identical answers, no speed gain, +0.6 GB card memory. Local only, not uploaded, not shipped. |
+| ram_fp16_dyn.onnx (local, not uploaded) | 926,004,138 | 287a2e25ee284c7d9356f11108c719f560877fb335df044f86b2cb97886ffbc2 | fp16 of c17b via `src/quantize.py` (onnxconverter_common 1.16.0, keep_io_types, one Cast fix-up). 61.6 ms/photo at batch 1 and 53.8 at batch 8 on the RTX 2070 SUPER (DirectML). An earlier fp16 file, `22e4104e...87d3`, failed to load in ORT and was discarded. 200-photo accuracy check pending. |

@@ -1,0 +1,6 @@
+model,batch,first_call_ms,ms_per_call,sd_ms,ms_per_photo,gpu_util_pct,gpu_mem_mib_peak,mem_before_run_mib,util_before_run_pct
+fp16_dyn_run2,1,576.3,60.4,0.5,60.4,23,2197,1044,57
+fp16_dyn_run2,2,203.1,195.7,1.9,97.8,49,2431,1044,57
+fp16_dyn_run2,4,294.3,271.8,2.9,67.9,59,2870,1044,57
+fp16_dyn_run2,8,457.6,429.2,3.4,53.7,74,3760,1044,57
+fp16_dyn_run2,1 (again),61.3,61.5,0.6,61.5,64,3760,1044,57

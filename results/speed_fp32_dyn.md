@@ -30,3 +30,22 @@ Raw: `bench_fp32_dyn.csv`, `bench_fp32_dyn_run2.csv`, `bench_fp32_dyn_run3.csv`.
 - DirectML speed unchanged, 3 runs (`bench_fp32_dyn_folded_run*.csv`): batch 1 107.3 ms/photo, batch 4 106.0, batch 8 91.0 (15.2% cheaper than batch 1; runs: 17%, 14%, 15%).
   Peak card memory about 0.6 GB higher at batch 8 (7.4-7.6 GB vs 6.8 GB for the whole card).
 - Conclusion: the per-call cost is GPU compute, not shape plumbing or CPU hops. Not shipped.
+
+## fp16 variant (local conversion, 2026-12-21)
+
+`ram_fp16_dyn.onnx`: 926,004,138 bytes, SHA-256 `287a2e25ee284c7d9356f11108c719f560877fb335df044f86b2cb97886ffbc2`. Made from the unfolded fp32 file by `src/quantize.py --mode fp16`
+(onnxconverter_common 1.16.0, `keep_io_types=True`, plus a logged fix-up of one Cast node, `/tagging_head/Cast`, that the converter left as to=float32 against fp16 consumers; ORT refused to load it before the fix).
+Converter warnings: a few weights near 1e-8 were clamped to 1e-7. Loads and runs on DirectML, all outputs finite.
+DirectML, 3 runs (`bench_fp16_dyn_run1..3.csv`), ms per photo (mean, range):
+
+| Batch | ms/photo | vs fp16 batch 1 | Peak card memory (whole card) |
+|---|---|---|---|
+| 1 | 61.6 (60.4-62.8) | n/a | 2.2 GB |
+| 2 | 97.3 (96.3-97.9) | 58% slower | 2.5 GB |
+| 4 | 68.2 (67.9-68.7) | 11% slower | 2.9 GB |
+| 8 | 53.8 (53.0-54.7) | 12.7% cheaper (14%, 11%, 13%) | 3.8 GB |
+
+- Against today's int8 file at batch 1 (117.6 ms): fp16 batch 1 is 48% cheaper per photo, fp16 batch 8 is 54% cheaper. Against fp32 batch 1 (107.8): 43% cheaper.
+- Brief's 15% bar for batch 8 vs batch 1: met for fp32 (16%), **not met for fp16 (12.7%)**. Most of the gain is from fp16 itself, not from batching.
+- Accuracy so far, 16 photos, both on DirectML: fp16 keeps 99.1% of fp32's tags (worst photo 92%), 0.06 new/photo, batch 1 vs batch 8 identical logits.
+  Against today's int8: 96.6% kept (same as fp32). Not yet checked: 200 photos vs PyTorch, failure cases, fp16 on the CPU, other graphics cards.
