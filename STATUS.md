@@ -53,10 +53,17 @@ mixed batch of 6 extreme photos: 2.3e-6. Vs today's int8 file: 96.57% of tags ke
 3. Only if worth it: fp16 (`keep_io_types=True`) and int8 variants (`src/quantize.py` does not exist yet), `inspect_nodes.py`, 1,000-photo check,
    memory limits at 6 GB and 4 GB, licence trail in `results/licences.md` (not written yet), hand-back per brief section 8.
 
+## Decisions
+
+- **1,000-photo final check: skipped (2026-12-21, by the user).** Needs 800 more of the owner's photos. All accuracy figures are on the 200-photo reference set
+  (fp16: 200 photos at batch 8, 40 photos at batches 1 and 8, 16 photos on DirectML). Failure cases are covered only by pixel statistics, not by photo type.
+
 ## Open points
 
 - Step 1 CPU time (~1,027 ms vs the brief's 769 ms) is unexplained; the later CPU run gives 861 ms.
 - Preprocessing is not verified against the app's real tensors (Pillow vs the Windows decoder).
 - The brief estimated the fp32 file at 3.4 GB; measured 1.85 GB.
 - opset 18 and `dynamo=True` exporters are untried (the classic exporter at opset 17 works).
+- Out-of-memory behaviour (what happens when a batch does not fit) is untested; see `results/memory_limits.md`.
+- `results/licences.md` is not written; tool licences on the model cards (PyTorch, ONNX) were written from memory and need confirming.
 - Nothing is pushed to a remote.
