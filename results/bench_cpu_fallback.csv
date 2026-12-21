@@ -1,0 +1,4 @@
+model,threads,ms_per_photo,sd_ms,calls
+ram_plus_int8,4,1124,77,12
+ram_fp32_dyn,4,1138,31,12
+ram_fp16_dyn,4,1538,111,12
