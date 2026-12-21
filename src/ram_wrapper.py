@@ -11,6 +11,19 @@ sys.path.insert(0, os.path.join(ROOT, "vendor", "recognize-anything"))
 _orig_load = torch.load
 torch.load = lambda *a, **k: _orig_load(*a, **{**k, "weights_only": False})
 from ram.models import ram_plus  # noqa: E402
+import ram.models.swin_transformer as _swin  # noqa: E402
+
+
+def _window_reverse(windows, window_size, H, W):
+    """Upstream's window_reverse with the batch left as -1. Upstream computes B = int(windows.shape[0] / ...), and int()
+    turns the traced batch into a constant, which freezes the exported graph at the batch used for tracing.
+    Same arithmetic, same result."""
+    c = windows.shape[-1]
+    x = windows.reshape(-1, H // window_size, W // window_size, window_size, window_size, c)
+    return x.permute(0, 1, 3, 2, 4, 5).contiguous().reshape(-1, H, W, c)
+
+
+_swin.window_reverse = _window_reverse   # SwinTransformerBlock.forward looks the name up in this module at call time
 
 
 def load_ram(ckpt=os.path.join(ROOT, "models", "ram_plus_swin_large_14m.pth")):

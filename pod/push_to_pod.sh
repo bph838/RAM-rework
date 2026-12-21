@@ -9,6 +9,6 @@ K=${POD_KEY:+-i $POD_KEY}
 SSH="ssh -p $POD_PORT $K -o StrictHostKeyChecking=accept-new"
 cd "$(dirname "$0")/.."
 $SSH root@$POD_HOST "mkdir -p /workspace/ram-batch/{src,pod,data,models,results}"
-tar cf - src/*.py pod/*.sh requirements-export.txt CLAUDE.md | $SSH root@$POD_HOST "tar xf - -C /workspace/ram-batch"
+tar cf - src/*.py pod/*.sh requirements-export.txt CLAUDE.md | $SSH root@$POD_HOST "tar xof - -C /workspace/ram-batch"
 tar cf - data/ram_tag_list.txt data/ram_tag_list_threshold.txt data/logits_today_dml.npy data/logits_today_cpu.npy \
-    data/tags_today_dml.json data/tags_today_cpu.json | $SSH root@$POD_HOST "tar xf - -C /workspace/ram-batch"
+    data/tags_today_dml.json data/tags_today_cpu.json | $SSH root@$POD_HOST "tar xof - -C /workspace/ram-batch"

@@ -11,15 +11,19 @@ set -euo pipefail
 export AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-eu-west-2}
 BUCKET=${BUCKET:-s3://pirovai-ram-photos}
 cd "$(dirname "$0")/.."
+# RunPod's environment file resets PATH, so activate the venv here, after any env loading.
+[ -f /workspace/venv/bin/activate ] && . /workspace/venv/bin/activate
 mkdir -p data/photos
 
 command -v aws >/dev/null || python -m pip install -q awscli
 
+echo "[$(date +%T)] syncing photos from the bucket"
 aws s3 sync "$BUCKET/photos/" data/photos/ --only-show-errors
 N=$(find data/photos -maxdepth 1 -type f -name '*.jpg' | wc -l)
 echo "photos: $N"
 [ "$N" -eq 200 ] || { echo "expected 200 photos, got $N"; exit 1; }
 
+echo "[$(date +%T)] rebuilding inputs.npy with preprocess.py (about 25 s)"
 python - <<'PY'
 import glob, json, os, sys, time
 import numpy as np
