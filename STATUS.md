@@ -37,9 +37,8 @@ tensors go up). Models travel via Hugging Face (user account: BPHoops).
 ## To do next
 
 1. **Start a RunPod pod:** PyTorch template, GPU with 24 GB or more, about 50 GB disk, SSH enabled. Note the IP, port and key.
-2. **Upload (~361 MB, resumable):** in Git Bash from the project folder,
-   `POD_HOST=<ip> POD_PORT=<port> POD_KEY=<keyfile> bash pod/push_to_pod.sh`.
-   About 354 MB of it is `data/inputs.npy`. No photos, no models. (Smaller options if needed: float16 tensors, ~177 MB, slightly
+2. **Send scripts, then pull data from S3:** locally `POD_HOST=<ip> POD_PORT=<port> POD_KEY=<keyfile> bash pod/push_to_pod.sh` (scripts only);
+   on the pod set `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY` (read-only user) and run `bash pod/pull_from_s3.sh` (~340 MB from `s3://pirovai-ram-photos`). (Smaller options if needed: float16 tensors, ~177 MB, slightly
    weaker comparison.)
 3. **On the pod:** `cd /workspace/ram-batch && bash pod/setup_pod.sh`. It installs packages, clones upstream at the pinned commit,
    downloads the RAM++ checkpoint (repo name `xinyu1205/recognize-anything-plus-model` is from memory, may need correcting) and today's
