@@ -15,7 +15,7 @@ Full brief: brief/ram-batch-reexport.md. Order of work: brief/ram-batch-reexport
 
 ## Remote work (RunPod)
 - The user's internet is slow. Big downloads, export and quantisation run on a RunPod pod the user starts; they give an SSH command.
-- Photos live in one private S3 bucket (`s3://pirovai-ram-photos`, eu-west-2, AWS profile `pirovai`, account 633764557526; never the `default` profile). Always pass `--profile pirovai` locally. Pods pull tensors/reference files with `pod/pull_from_s3.sh` using a read-only key set in the pod's environment; never paste keys in chat. Photos are not committed and are referred to by index only.
+- Photos live in one private S3 bucket (`s3://pirovai-ram-photos`, eu-west-2, AWS profile `pirovai`, account 633764557526; never the `default` profile). Always pass `--profile pirovai` locally. Pods pull the photos with `pod/pull_from_s3.sh` and rebuild the tensors using a read-only key set in the pod's environment; never paste keys in chat. Photos are not committed and are referred to by index only.
 - RunPod is Linux + CUDA: use it for correctness only. DirectML timing happens locally, with files fetched via the user's Hugging Face account (BPHoops).
 
 ## Commands

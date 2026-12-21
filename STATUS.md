@@ -37,9 +37,10 @@ tensors go up). Models travel via Hugging Face (user account: BPHoops).
 ## To do next
 
 1. **Start a RunPod pod:** PyTorch template, GPU with 24 GB or more, about 50 GB disk, SSH enabled. Note the IP, port and key.
-2. **Send scripts, then pull data from S3:** locally `POD_HOST=<ip> POD_PORT=<port> POD_KEY=<keyfile> bash pod/push_to_pod.sh` (scripts only);
-   on the pod set `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY` (read-only user) and run `bash pod/pull_from_s3.sh` (~340 MB from `s3://pirovai-ram-photos`). (Smaller options if needed: float16 tensors, ~177 MB, slightly
-   weaker comparison.)
+2. **Send scripts and small reference files, then pull photos from S3:** locally `POD_HOST=<ip> POD_PORT=<port> POD_KEY=<keyfile> bash pod/push_to_pod.sh`
+   (scripts, tag lists, today's logits/tags; ~8 MB). On the pod set `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY` (read-only user) and run
+   `bash pod/pull_from_s3.sh`: it syncs the 200 photos from `s3://pirovai-ram-photos` and rebuilds `data/inputs.npy`. Compare its SHA-256 with the
+   local file's; a mismatch means the pod decodes slightly differently. The bucket holds photos only.
 3. **On the pod:** `cd /workspace/ram-batch && bash pod/setup_pod.sh`. It installs packages, clones upstream at the pinned commit,
    downloads the RAM++ checkpoint (repo name `xinyu1205/recognize-anything-plus-model` is from memory, may need correcting) and today's
    int8 file, and checks its hash. Expect small fixes: pinned `transformers==4.38.2` / `timm==0.4.12` may clash with the pod's torch.
